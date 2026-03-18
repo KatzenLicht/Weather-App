@@ -1,0 +1,161 @@
+/* Reset básico */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Fondo clima */
+body{
+    min-height:100vh;   /* antes height:100vh, esta chido por que sin esto el fondo como se duplica y se hacen cortes feos, esto lo evita  */
+    background: linear-gradient(180deg, #4facfe, #00f2fe);
+
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-start;   /* importante */
+    align-items:center;
+
+    overflow-y:auto;   /* permite scroll */
+    padding:20px 0;
+}
+
+
+/* Contenedor principal */
+body::before{
+    content:"";
+}
+
+/* Caja central */
+body{
+    flex-direction:column;
+}
+
+/* Titulo */
+body::after{
+    content:"";
+}
+
+h1{
+    color:white;
+    margin-bottom:20px;
+    text-shadow:0 2px 6px rgba(0,0,0,0.2);
+}
+
+/* Inputs */
+input{
+    width:220px;
+    padding:10px;
+    margin:5px;
+    border:none;
+    border-radius:8px;
+    outline:none;
+    box-shadow:0 2px 6px rgba(0,0,0,0.1);
+}
+
+/* Botones */
+button{
+    padding:10px 15px;
+    margin:8px 5px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    background:#ffffff;
+    font-weight:600;
+    transition:0.2s;
+    box-shadow:0 2px 6px rgba(0,0,0,0.15);
+}
+
+button:hover{
+    transform:translateY(-2px);
+    background:#f1f1f1;
+}
+
+/* Lista temperaturas */
+#ListaTemperaturas{
+    width:100%;
+    max-width:1100px;
+    margin-top:15px;
+
+    display:grid;
+    grid-template-columns: repeat(5, 1fr); /* 5 por fila */
+    gap:12px;
+}
+
+
+/* Tarjeta clima */
+.ContenedorTemperatura{
+    display:none;
+    background:rgba(255,255,255,0.95);
+    border-radius:14px;
+    padding:12px;
+    box-shadow:0 6px 14px rgba(0,0,0,0.2);
+    text-align:center;
+    animation:aparecer 0.3s ease;
+
+    width:100%;
+}
+
+
+@keyframes aparecer{
+    from{opacity:0; transform:translateY(10px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+.nombre_zona{
+    font-size:20px;
+    font-weight:700;
+}
+
+.siglas_pais{
+    font-size:14px;
+    color:#555;
+    margin-bottom:5px;
+}
+
+.temperatura{
+    font-size:32px;
+    font-weight:700;
+    margin:5px 0;
+}
+
+img{
+    width:60px;
+    margin:5px auto;
+}
+
+/* Ventana predefinidos */
+#consultasPredefinidas{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100vh;
+    background:rgba(0,0,0,0.4);
+    backdrop-filter:blur(4px);
+
+    /* CENTRADO */
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+
+/* Caja interna */
+#consultasPredefinidas h2{
+    color:white;
+    margin-bottom:10px;
+}
+
+#consultasPredefinidas button{
+    display:block;
+    margin:8px auto;
+}
+#consultasPredefinidas h2{
+    color:white;
+    margin-bottom:15px;
+    text-align:center;
+}
+

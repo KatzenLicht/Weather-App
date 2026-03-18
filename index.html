@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/estilo.css">
+    <title>Pagina del Clima</title>
+</head>
+<body>
+    <h1>Consulta del Clima</h1>
+
+    Latitud
+    <input type="text" id="campo_latitud" placeholder="31.63"/>
+    Longitud
+    <input type="text" id="campo_longitud" placeholder="-106.38"/>
+
+    <button onclick="ConsultarTemperatura()">Consultar</button>
+    <button onclick="ActivarVentanaPredefinidos()">Climas Predefinidos</button>
+
+    <div id="ListaTemperaturas">
+        <div class="ContenedorTemperatura">
+            <div class="nombre_zona">Ciudad Juarez</div>
+            <div class="siglas_pais">MX</div>
+            <div class="temperatura">33 °C</div>
+            <div class="sensacion_termica">Sensacion Termica: 48 °C</div>
+            <div class="humedad">Humedad: 45%</div>
+            <div class="viento">Viento a 10 km/h</div>
+            <div class="presion_atmosferica">Presion atmosferica: 1024 hPa</div>
+            <div class="descripcion">Descripcion: Broken Clouds</div>
+            <img src="" alt="">
+            <button>Cerrar</button>
+        </div>
+    </div>
+
+    <div id="consultasPredefinidas">
+        <button onclick="CerrarVentanaPredefinidos()">X</button>
+        <h2>Climas Predefinidos</h2>
+
+        <button onclick="ConsultaPredefinida(31.6964048, -106.4779988)">Ciudad Juarez</button>
+        <button onclick="ConsultaPredefinida(-37.81248863019479, 144.96775688969706)">Melburne Australia</button>
+        <button onclick="ConsultaPredefinida(-33.87617563455595, 151.20495331080207)">Sidney Australia</button>
+    </div>
+        
+    </div>
+
+
+</body>
+<script src="obtener_clima.js"></script>
+</html>
